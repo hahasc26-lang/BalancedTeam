@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.6] - 2026-12-11
+
+### Added
+
+- **Modrinth Auto-Updater**:
+  - Introduced the `ModrinthAutoUpdater` manager based on Modrinth API v2, supporting release/beta channel filtering, loader filtering (Bukkit/Spigot/Paper/Purpur/Folia) and SHA-512 checksum verification.
+  - Built on pure Java 8-compatible `HttpURLConnection` with a dedicated daemon-thread `ScheduledExecutorService` — zero extra dependencies, no main-thread blocking, and native compatibility with Folia region scheduling. Reflection-based fallbacks bridge legacy 1.12.x Gson and Paper 1.20+ `getPluginMeta()`, eliminating `getDescription()` deprecation warnings.
+  - Downloaded artifacts are written to the server `update/` folder with a strict HTTPS-only allowlist (mitigating SSRF/supply-chain injection); the server applies the replacement automatically on restart.
+  - Added the `updater` section to `config.yml`: master switch, startup check, auto-download, check interval (hours), project ID, release channels, and SHA-512 verification toggle.
+  - Added admin command `/teamadmin update [download]` for manual checks (`download` triggers auto-download) with Tab completion support; `/teamadmin reload` hot-reloads updater configuration and resets the timer.
+  - All updater messages are localized under `updater.*` keys in `zh_CN`, `zh_TW`, and `en_US` language files; console logs strip color codes while player feedback follows each client's language.
+
+### Changed
+
+- **Version Bump `1.2.5` → `1.2.6`**:
+  - Bumped version in `pom.xml` to `1.2.6`.
+
+---
+
 ## [1.2.5] - 2026-10-24
 
 ### Added
@@ -20,11 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Eliminated Hardcoded Console Logging Strings**:
   - Inspected all console outputs across the codebase and eliminated the hardcoded English warning string in `ConfigManager.compileNamePattern`.
   - Added `CONFIG_INVALID_NAME_REGEX` to `PluginLogger.LogKey` with full 7-language support (`zh_CN`, `zh_TW`, `en_US`, `ja_JP`, `ru_RU`, `de_DE`, `es_ES`), ensuring 100% of console lifecycle and warning messages are governed by the localization system.
-
-### Changed
-
-- **Version Bump `1.2.4` → `1.2.5`**:
-  - Bumped version in `pom.xml` to `1.2.5`.
 
 ---
 

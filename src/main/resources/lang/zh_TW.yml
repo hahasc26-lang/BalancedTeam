@@ -294,8 +294,28 @@ help:
     - "&c======= &8[&e BalancedTeam 管理員指令 &8] &c======="
     - "&e/teamadmin spy &7- 開啟/關閉團隊聊天監聽"
     - "&e/teamadmin disband <隊伍名> &7- 強制解散指定團隊"
+    - "&e/teamadmin update [download] &7- 檢查更新（download 為自動下載）"
     - "&e/teamadmin reload &7- 重載插件配置文件與語言包"
     - "&c=========================================="
+
+# -------------------------------------------------------------------
+# 自動更新 (Modrinth Auto-Updater)
+# -------------------------------------------------------------------
+updater:
+  disabled: "&c自動更新檢查器當前已停用（config.yml -> updater.enabled）。"
+  checking: "&7正在檢查 &e{PROJECT} &7的最新版本（渠道: &a{CHANNELS}&7）..."
+  already-checking: "&e更新檢查已在進行中，請稍候..."
+  up-to-date: "&a當前已是最新版本 &fv{CURRENT}&a，無需更新。"
+  update-available: "&6發現新版本 &ev{LATEST}&6（渠道: {CHANNEL}，當前: v{CURRENT}）！"
+  download-hint: "&7執行 &e/teamadmin update download &7可自動下載並計劃在下次重啟時套用更新。"
+  downloading: "&7正在下載新版本 &e{LATEST} &7..."
+  download-success: "&a新版本下載完成！重啟伺服器後將自動套用更新。&7(&f{PATH}&7)"
+  already-downloaded: "&e新版本 &fv{LATEST} &e已下載，重啟伺服器後即可自動套用更新。"
+  hash-mismatch: "&c下載檔案的 SHA-512 校驗失敗，已丟棄該檔案，請重試。"
+  http-error: "&c更新請求失敗（HTTP {CODE}），請稍後重試。"
+  check-failed: "&c檢查更新失敗: &7{ERROR}"
+  download-failed: "&c下載更新失敗: &7{ERROR}"
+  no-version-found: "&c未在 Modrinth 上找到符合條件的版本發布。"
 
 # -------------------------------------------------------------------
 # 團隊資訊 (/team info) 輸出格式

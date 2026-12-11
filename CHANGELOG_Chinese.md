@@ -3,6 +3,25 @@
 所有版本的重要变更均记录于此。  
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。  
 
+## [1.2.6] - 2026-12-11
+
+### 新增 / Added
+
+- **Modrinth 自动更新检查器 (Modrinth Auto-Updater)**：
+  - 新增 `ModrinthAutoUpdater` 更新管理器，基于 Modrinth API v2 检测新版本，支持 release/beta 渠道过滤、加载器（Bukkit/Spigot/Paper/Purpur/Folia）过滤与 SHA-512 校验和验证；
+  - 采用纯 Java 8 兼容的原生 `HttpURLConnection` + 独立守护线程调度（`ScheduledExecutorService`），零额外依赖、无阻塞主线程、原生兼容 Folia Region 调度冲突；通过反射降级机制兼容 1.12.x 旧版 Gson 与 Paper 1.20+ `getPluginMeta()`，消除 `getDescription()` 废弃警告；
+  - 下载产物落盘至服务端 `update/` 目录并强制 HTTPS 白名单校验（防 SSRF/供应链注入），重启后由服务端自动完成替换升级；
+  - `config.yml` 新增 `updater` 配置段：总开关、启动检查、自动下载、检查间隔（小时）、项目 ID、发布渠道与 SHA-512 校验开关；
+  - 新增管理员指令 `/teamadmin update [download]` 手动触发检查（`download` 参数自动下载），Tab 补全同步支持；`/teamadmin reload` 热重载更新器配置并重置定时器；
+  - 更新器全部提示信息接入 `zh_CN`、`zh_TW`、`en_US` 三语言包 `updater.*` 条目，控制台日志自动剥离颜色代码，玩家指令反馈按客户端语言本地化呈现。
+
+### 变更 / Changed
+
+- **版本号升级 `1.2.5` → `1.2.6` (Version Bump)**：
+  - `pom.xml` 版本号升级至 `1.2.6`。
+
+---
+
 ## [1.2.5] - 2026-10-24
 
 ### 新增 / Added
@@ -18,11 +37,6 @@
 - **全面清除控制台日志硬编码 (Eliminate Console Logging Hardcoded Text)**：
   - 排查全项目控制台输出，修复 `ConfigManager.compileNamePattern` 中正则解析失败告警写死英文字符串的问题；
   - 在 `PluginLogger.LogKey` 中新增 `CONFIG_INVALID_NAME_REGEX`，完整提供 7 种语言的本地化文本，确保控制台所有启动、配置加载、数据库与系统生命周期日志全量受服务端多语言系统管控。
-
-### 变更 / Changed
-
-- **版本号升级 `1.2.4` → `1.2.5` (Version Bump)**：
-  - `pom.xml` 版本号升级至 `1.2.5`。
 
 ---
 

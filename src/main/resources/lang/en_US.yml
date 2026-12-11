@@ -294,8 +294,28 @@ help:
     - "&c======= &8[&e BalancedTeam Admin Commands &8] &c======="
     - "&e/teamadmin spy &7- Toggle team chat spy"
     - "&e/teamadmin disband <team> &7- Forcefully disband a team"
+    - "&e/teamadmin update [download] &7- Check for updates (download = auto-download)"
     - "&e/teamadmin reload &7- Reload config and language files"
     - "&c=========================================="
+
+# -------------------------------------------------------------------
+# Auto-Updater (Modrinth Auto-Updater)
+# -------------------------------------------------------------------
+updater:
+  disabled: "&cThe auto-updater is currently disabled (config.yml -> updater.enabled)."
+  checking: "&7Checking for the latest version of &e{PROJECT}&7 (channels: &a{CHANNELS}&7)..."
+  already-checking: "&eAn update check is already in progress, please wait..."
+  up-to-date: "&aYou are running the latest version &fv{CURRENT}&a. No update needed."
+  update-available: "&6New version &ev{LATEST}&6 available (channel: {CHANNEL}, current: v{CURRENT})!"
+  download-hint: "&7Run &e/teamadmin update download &7to auto-download and apply the update on next restart."
+  downloading: "&7Downloading new version &e{LATEST}&7..."
+  download-success: "&aUpdate downloaded successfully! It will be applied after a server restart. &7(&f{PATH}&7)"
+  already-downloaded: "&eNew version &fv{LATEST} &eis already downloaded and will be applied after a restart."
+  hash-mismatch: "&cSHA-512 verification of the downloaded file failed; the file was discarded. Please retry."
+  http-error: "&cUpdate request failed (HTTP {CODE}). Please try again later."
+  check-failed: "&cUpdate check failed: &7{ERROR}"
+  download-failed: "&cUpdate download failed: &7{ERROR}"
+  no-version-found: "&cNo matching release was found on Modrinth."
 
 # -------------------------------------------------------------------
 # Team Info (/team info) Output

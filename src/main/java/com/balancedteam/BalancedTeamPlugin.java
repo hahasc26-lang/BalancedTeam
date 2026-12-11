@@ -21,6 +21,7 @@ import com.balancedteam.manager.ClientLanguageManager;
 import com.balancedteam.manager.ServerLanguageManager;
 import com.balancedteam.manager.RelationManager;
 import com.balancedteam.manager.TeamManager;
+import com.balancedteam.util.ModrinthAutoUpdater;
 import com.balancedteam.util.PAPIUtil;
 
 import org.bukkit.plugin.java.JavaPlugin;
@@ -55,6 +56,7 @@ public class BalancedTeamPlugin extends JavaPlugin {
     private ChatManager chatManager;
     private ChatInputManager chatInputManager;
     private CrystalListener crystalListener;
+    private ModrinthAutoUpdater autoUpdater;
 
     @Override
     public void onEnable() {
@@ -76,7 +78,8 @@ public class BalancedTeamPlugin extends JavaPlugin {
             this.databaseManager.init();
             com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_POOL_INIT_SUCCESS);
         } catch (SQLException e) {
-            com.balancedteam.util.PluginLogger.log(Level.SEVERE, com.balancedteam.util.PluginLogger.LogKey.DB_CONNECT_FAIL, e);
+            com.balancedteam.util.PluginLogger.log(Level.SEVERE,
+                    com.balancedteam.util.PluginLogger.LogKey.DB_CONNECT_FAIL, e);
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -100,24 +103,28 @@ public class BalancedTeamPlugin extends JavaPlugin {
         // 4. 异步全量预热内存缓存
         relationDao.loadAllRelations().thenAccept(relations -> {
             relationManager.init(relations);
-            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_RELATIONS, relations.size());
+            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_RELATIONS,
+                    relations.size());
         });
 
         allyRequestDao.loadAllValidRequests(System.currentTimeMillis()).thenAccept(requests -> {
             relationManager.initRequests(requests);
             int count = requests.values().stream().mapToInt(map -> map.size()).sum();
-            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_ALLY_REQUESTS, count);
+            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_ALLY_REQUESTS,
+                    count);
         });
 
         truceDao.loadAllValidTruceRequests(System.currentTimeMillis()).thenAccept(requests -> {
             relationManager.initTruceRequests(requests);
             int count = requests.values().stream().mapToInt(map -> map.size()).sum();
-            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_TRUCE_REQUESTS, count);
+            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_TRUCE_REQUESTS,
+                    count);
         });
 
         truceDao.loadAllValidProtections(System.currentTimeMillis()).thenAccept(protections -> {
             relationManager.initProtections(protections);
-            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_POST_WAR_PROTECTIONS, protections.size());
+            com.balancedteam.util.PluginLogger
+                    .info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_POST_WAR_PROTECTIONS, protections.size());
         });
 
         inviteDao.loadAllValidInvites(System.currentTimeMillis()).thenAccept(invites -> {
@@ -129,11 +136,13 @@ public class BalancedTeamPlugin extends JavaPlugin {
         applicationDao.loadAllValidApplications(System.currentTimeMillis()).thenAccept(applications -> {
             applicationManager.init(applications);
             int count = applications.values().stream().mapToInt(map -> map.size()).sum();
-            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_APPLICATIONS, count);
+            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_LOADED_APPLICATIONS,
+                    count);
         });
 
         teamManager.loadAllData().thenRun(() -> {
-            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_PRELOAD_TEAMS_SUCCESS, teamManager.getAllTeams().size());
+            com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.DB_PRELOAD_TEAMS_SUCCESS,
+                    teamManager.getAllTeams().size());
         });
 
         // 5. 注册事件监听器
@@ -179,12 +188,19 @@ public class BalancedTeamPlugin extends JavaPlugin {
             com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.PAPI_NOT_FOUND);
         }
 
+        // 8. 启动 Modrinth 自动更新检查器（独立守护线程调度，兼容 Folia）
+        this.autoUpdater = new ModrinthAutoUpdater(this);
+        this.autoUpdater.start(true);
+
         com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.PLUGIN_ENABLED);
     }
 
     @Override
     public void onDisable() {
         com.balancedteam.util.PluginLogger.info(com.balancedteam.util.PluginLogger.LogKey.PLUGIN_DISABLING);
+        if (autoUpdater != null) {
+            autoUpdater.shutdown();
+        }
         PAPIUtil.unregisterExpansion();
         if (crystalListener != null) {
             crystalListener.clear();
@@ -248,5 +264,9 @@ public class BalancedTeamPlugin extends JavaPlugin {
 
     public com.balancedteam.database.dao.TruceDao getTruceDao() {
         return truceDao;
+    }
+
+    public ModrinthAutoUpdater getAutoUpdater() {
+        return autoUpdater;
     }
 }

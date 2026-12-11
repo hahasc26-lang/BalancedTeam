@@ -50,25 +50,40 @@ public class TeamAdminCommand implements CommandExecutor, TabCompleter {
 
             case "disband":
                 if (args.length < 2) {
-                    MessageUtil.sendMessage(sender, plugin.getConfigManager().getMessage(sender, "admin_usage_disband"));
+                    MessageUtil.sendMessage(sender,
+                            plugin.getConfigManager().getMessage(sender, "admin_usage_disband"));
                     return true;
                 }
                 Team team = plugin.getTeamManager().getTeamByName(args[1]);
                 if (team == null) {
                     Map<String, String> map = new HashMap<>();
                     map.put("TEAM", args[1]);
-                    MessageUtil.sendMessage(sender, plugin.getConfigManager().getMessage(sender, "admin_team_not_found", map));
+                    MessageUtil.sendMessage(sender,
+                            plugin.getConfigManager().getMessage(sender, "admin_team_not_found", map));
                     return true;
                 }
                 plugin.getTeamManager().disbandTeam(team).thenRun(() -> {
                     Map<String, String> map = new HashMap<>();
                     map.put("TEAM", team.getName());
-                    MessageUtil.sendMessage(sender, plugin.getConfigManager().getMessage(sender, "admin_force_disband_success", map));
+                    MessageUtil.sendMessage(sender,
+                            plugin.getConfigManager().getMessage(sender, "admin_force_disband_success", map));
                 });
+                break;
+
+            case "update":
+                if (plugin.getAutoUpdater() == null || !plugin.getAutoUpdater().isUpdaterEnabled()) {
+                    MessageUtil.sendMessage(sender, plugin.getConfigManager().getMessage(sender, "updater.disabled"));
+                    return true;
+                }
+                boolean doDownload = args.length >= 2 && "download".equalsIgnoreCase(args[1]);
+                plugin.getAutoUpdater().checkAsync(doDownload, plugin.getAutoUpdater().senderReporter(sender));
                 break;
 
             case "reload":
                 plugin.getConfigManager().load();
+                if (plugin.getAutoUpdater() != null) {
+                    plugin.getAutoUpdater().start(false);
+                }
                 MessageUtil.sendMessage(sender, plugin.getConfigManager().getMessage(sender, "reload_success"));
                 break;
 
@@ -94,8 +109,14 @@ public class TeamAdminCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args.length == 1) {
-            return Arrays.asList("spy", "disband", "reload").stream()
+            return Arrays.asList("spy", "disband", "update", "reload").stream()
                     .filter(s -> s.startsWith(args[0].toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+
+        if (args.length == 2 && "update".equalsIgnoreCase(args[0])) {
+            return Arrays.asList("download").stream()
+                    .filter(s -> s.startsWith(args[1].toLowerCase()))
                     .collect(Collectors.toList());
         }
 

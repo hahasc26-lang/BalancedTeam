@@ -96,3 +96,23 @@ chat:
   enable_tc_command: true
   # Whether the console listen to team chat
   console_listen_team_chat: true
+
+# Auto-Updater Configuration (Modrinth API v2)
+updater:
+  # Master switch for the update checker (false = completely disabled, no network requests)
+  enabled: true
+  # Whether to check for a new version once on plugin startup
+  check-on-startup: true
+  # Whether to automatically download the new jar into the server's "update" folder
+  # (the server replaces it automatically on next restart). Set false to only notify.
+  auto-download: false
+  # Interval in hours between periodic background checks (0 = disable periodic checks)
+  check-interval-hours: 6
+  # Modrinth project ID / slug of this plugin
+  project-id: "balancedteam"
+  # Release channels to accept, e.g. [release], [release, beta]
+  channels:
+    - release
+    - beta
+  # Verify the SHA-512 checksum of the downloaded file before applying
+  verify-sha512: true
