@@ -91,7 +91,6 @@ public final class ModrinthAutoUpdater {
      * 跨版本兼容获取插件版本（Paper 1.20+ getPluginMeta() / 1.12.2 getDescription()）
      * 消除直接调用 getDescription() 产生的废弃警告
      */
-    @SuppressWarnings("deprecation")
     public static String resolvePluginVersion(BalancedTeamPlugin plugin) {
         try {
             // Paper 1.20.4+ 现代接口

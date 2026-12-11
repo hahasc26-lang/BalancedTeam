@@ -17,11 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added admin command `/teamadmin update [download]` for manual checks (`download` triggers auto-download) with Tab completion support; `/teamadmin reload` hot-reloads updater configuration and resets the timer.
   - All updater messages are localized under `updater.*` keys in `zh_CN`, `zh_TW`, and `en_US` language files; console logs strip color codes while player feedback follows each client's language.
 
-### Changed
-
-- **Version Bump `1.2.5` → `1.2.6`**:
-  - Bumped version in `pom.xml` to `1.2.6`.
-
 ---
 
 ## [1.2.5] - 2026-10-24
