@@ -126,6 +126,20 @@
 
 ---
 
+## README 文档问题（功能介绍混入实现细节）
+
+> 原则：README 只写使用者可感知的功能，不写内部实现（库名、API 调用、缓存策略）。实现细节应归入 Wiki（其已有专门的 Database & Technical Architecture 页面）。
+
+- [ ] **README-1 英文功能列表 "Dual Storage" 条目**（`README.md:37`）：`, backed by HikariCP` 属内部连接池实现细节，建议删除，仅保留 "MySQL (production) / SQLite (zero-config)" 的用户可感知表述。
+- [ ] **README-2 英文功能列表 "Auto Multi-Language System" 条目**（`README.md:39`）：`via \`Player.getLocale()\`` 是内部 API 调用、`in-memory caching` 是内部缓存策略，建议删除，保留自动检测客户端语言、模糊匹配、回退链、`/teamlang` 切换等行为描述。
+- [ ] **README-3 中文功能列表 "双存储引擎" 条目**（`README.md:246`）：`，HikariCP 连接池` 同 README-1，建议删除。
+- [ ] **README-4 中文功能列表 "自动多语言系统" 条目**（`README.md:248`）：`与全量内存缓存` 属内部缓存策略，建议删除（"读取 Minecraft 客户端 Locale 自动检测语言"为用户可感知行为，可保留）。
+- [ ] **README-5 中英文功能列表不对齐**（`README.md:249` vs `README.md:40`）：中文 Wiki 条目写"与技术架构"，英文对应条目无此内容，建议统一两处表述。
+
+> 说明：`wiki/Home.md`（L22/24/38/41）、`wiki/Localization-System.md`（L12/37）同样含 `Player.getLocale()`、HikariCP 等实现描述，但 Wiki 定位即含技术架构文档，不视为违规；CHANGELOG 为历史记录，不应追溯修改。
+
+---
+
 ## 保持亮点（勿回归）
 
 - 三语言文件 323 键零缺失、占位符零差异（脚本比对验证）；
@@ -150,3 +164,4 @@
 | P1-6 | ChatInputManager suggest 命令参数化 | 小 |
 | P2 | 防抖策略、一次性按钮失败恢复、输入会话劫持防护、受害者提示、可点击消息等 | 中 |
 | P3 | 默认 sqlite、音效配置化、广播开关、布局统一等 | 按需 |
+| README | 清理 README 功能列表中的实现细节（5 处，见"README 文档问题"） | 极小 |
