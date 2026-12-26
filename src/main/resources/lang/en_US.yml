@@ -16,7 +16,7 @@ no_permission: "&cYou do not have permission to execute this command!"
 player_only: "&cThis command can only be executed by players!"
 reload_success: "&aPlugin configuration and language files reloaded successfully!"
 database_error: "&cDatabase operation failed. Please contact server administrators!"
-cooldown: "&cThis action is on cooldown. Please wait &e{TIME} &cseconds!"
+cooldown: "&cThis action is on cooldown. Please wait &e{TIME}&c!"
 unknown_command: "&cUnknown sub-command. Type &e/team help &cfor assistance."
 target_player_not_found: "&cOnline player not found: &e{PLAYER}"
 
@@ -72,7 +72,7 @@ usage_invite: "&cUsage: /team invite <Player>"
 usage_accept: "&cUsage: /team accept <TeamName>"
 usage_reject: "&cUsage: /team reject <TeamName>"
 team_invite_sent: "&aTeam invite sent to &e{PLAYER}&a!"
-team_invite_received: "&bTeam &e{TEAM} &binvited you to join! Type &a/team accept {TEAM} &bto accept, or &c/team reject {TEAM} &bto decline (expires in {TIMEOUT}s)."
+team_invite_received: "&bTeam &e{TEAM} &binvited you to join! Type &a/team accept {TEAM} &bto accept, or &c/team reject {TEAM} &bto decline (expires in {TIMEOUT})."
 team_invite_already_sent: "&cYou have already sent an invite to this player. Please wait for their response!"
 team_invite_no_pending: "&cNo pending invite from team &e{TEAM} &cor the invite has expired!"
 team_invite_rejected: "&eYou declined the invite from team &e{TEAM}&e."
@@ -88,7 +88,7 @@ team_apply_target_in_team: "&cApplicant &e{PLAYER} &chas already joined another 
 team_apply_rejected: "&eRejected join application from player &f{PLAYER}&e."
 team_apply_rejected_notify: "&cYour application to join team &e{TEAM} &cwas rejected by the team management."
 team_apply_accepted_notify: "&a🎉 Congratulations! Your application to team &e{TEAM} &awas accepted! You have joined the team."
-team_applicant_on_cooldown: "&cApplicant &e{PLAYER} &cis currently on team leave cooldown with &e{TIME}s &cremaining!"
+team_applicant_on_cooldown: "&cApplicant &e{PLAYER} &cis currently on team leave cooldown with &e{TIME} &cremaining!"
 
 # -------------------------------------------------------------------
 # Leaving & Kicking & Promoting
@@ -133,7 +133,7 @@ team_crystal_ff_protected: "&cFriendly Fire: Your End Crystal explosion cannot d
 ally_crystal_ff_protected: "&cAlliance Protection: Your End Crystal explosion cannot damage ally &e{PLAYER}&c!"
 team_crystal_protected: "&cCrystal Protection: You cannot break End Crystal placed by teammate &e{PLAYER}&c!"
 ally_crystal_protected: "&cAlliance Protection: You cannot break End Crystal placed by ally &e{PLAYER}&c!"
-team_post_war_protected: "&ePost-War Protection: Both teams are under post-war protection ({TIME}s left), damage to {TEAM}'s member {PLAYER} is blocked!"
+team_post_war_protected: "&ePost-War Protection: Both teams are under post-war protection ({TIME} left), damage to {TEAM}'s member {PLAYER} is blocked!"
 
 # -------------------------------------------------------------------
 # Alliance System
@@ -171,7 +171,7 @@ enemy_add_broadcast: "&cTeam &e{TEAM1} &chas declared war on Team &e{TEAM2}&c!"
 enemy_declared_notify: "&c⚔ Team &e{TEAM} &chas declared war on your team! Entered hostile state."
 enemy_remove_success: "&aRemoved hostility against team &e{TEAM}&a!"
 enemy_not_enemy: "&cYour team has not marked &e{TEAM} &cas an enemy!"
-enemy_post_war_protected: "&cBoth teams are in post-war protection ({TIME}s left). Declaring war on &e{TEAM} &cis forbidden during protection!"
+enemy_post_war_protected: "&cBoth teams are in post-war protection ({TIME} left). Declaring war on &e{TEAM} &cis forbidden during protection!"
 enemy_cannot_unilateral_remove: "&cHostility cannot be removed unilaterally! Both teams must agree to end hostility. Use &e/team truce request {TEAM}&c."
 
 # -------------------------------------------------------------------
@@ -192,12 +192,12 @@ truce_cancel_success: "&aCancelled the truce request sent to team &e{TEAM}&a."
 truce_cancel_no_request: "&cYour team has not sent a truce request to &e{TEAM}&c."
 truce_established: "&a[Peace Agreement] Your team and team &e{TEAM} &ahave agreed to peace! Hostility removed."
 truce_established_broadcast: "&a🕊 Team &e{TEAM1} &aand team &e{TEAM2} &ahave established peace! War ended."
-truce_protection_started: "&e🛡 Both teams have entered post-war protection for {TIME} seconds! All mutual damage is blocked."
+truce_protection_started: "&e🛡 Both teams have entered post-war protection for {TIME}! All mutual damage is blocked."
 truce_list_header: "&b======= &eTruce Requests & Protection Status &b======="
 truce_list_empty: "&7No pending truce requests or active post-war protections."
-truce_list_request_item: "&7- Received truce request: From team &f{TEAM} &8({TIME}s left) &a[/team truce accept {TEAM}]"
-truce_list_sent_item: "&7- Sent truce request: To team &f{TEAM} &8({TIME}s left) &c[/team truce cancel {TEAM}]"
-truce_list_protection_item: "&7- Post-war protection active: With team &f{TEAM} &8({TIME}s remaining)"
+truce_list_request_item: "&7- Received truce request: From team &f{TEAM} &8({TIME} left) &a[/team truce accept {TEAM}]"
+truce_list_sent_item: "&7- Sent truce request: To team &f{TEAM} &8({TIME} left) &c[/team truce cancel {TEAM}]"
+truce_list_protection_item: "&7- Post-war protection active: With team &f{TEAM} &8({TIME} remaining)"
 
 # -------------------------------------------------------------------
 # Chat & Spy System
@@ -210,7 +210,7 @@ spy_toggle_on: "&a[Spy] Admin team chat spy has been enabled!"
 spy_toggle_off: "&c[Spy] Admin team chat spy has been disabled!"
 chat_input_timeout: "&7[BalancedTeam] Chat input timed out and was cancelled."
 chat_input_cancelled: "&7Chat input cancelled."
-chat_input_suggest_hover: "&7Click to auto-fill /team invite in chat bar"
+chat_input_suggest_hover: "&7Click to auto-fill {COMMAND} in chat bar"
 
 # -------------------------------------------------------------------
 # Admin Commands
@@ -403,7 +403,7 @@ gui:
     ff_status_on: "&cEnabled (Can damage teammates)"
     ff_status_off: "&aDisabled (Immune to team damage)"
     ff_status_prefix: "&7Current Status: "
-    ff_leader_tip: "&e▶ Click to toggle friendly fire (Cooldown: {COOLDOWN}s)"
+    ff_leader_tip: "&e▶ Click to toggle friendly fire (Cooldown: {COOLDOWN})"
     ff_non_leader_tip: "&c✖ Only the leader can toggle this setting"
     ff_disabled_tip: "&c✖ Server has locked friendly fire ON, toggling disabled"
     invite_item_name: "&a✉ Invite Member"
@@ -411,7 +411,7 @@ gui:
       - "&7Click to open online players list and send invite"
       - "&7Supports one-click invite or manual name input"
       - ""
-      - "&7Note: Invited player has &e{TIMEOUT} &7seconds to confirm."
+      - "&7Note: Invited player must confirm within &e{TIMEOUT}&7."
       - ""
       - "&e▶ Click to open player selection"
     disband_item_name: "&c✖ Disband Team"
@@ -598,7 +598,7 @@ gui:
     invite_item_lore:
       - "&7Invited by: &f{INVITER}"
       - "&7Team Size: &a{COUNT} &7/ &f{MAX}"
-      - "&7Expires in: &e{REMAINING}s"
+      - "&7Expires in: &e{REMAINING}"
       - ""
       - "&a▶ Left-Click to accept and join"
       - "&c▶ Right-Click to decline invite"
@@ -618,7 +618,7 @@ gui:
     application_item_lore:
       - "&7Applicant: &e{PLAYER}"
       - "&7Current Team Size: &a{COUNT} &7/ &f{MAX}"
-      - "&7Expires in: &e{REMAINING} &7seconds"
+      - "&7Expires in: &e{REMAINING}"
       - ""
       - "&a▶ Left-Click: Accept and Add to Team"
       - "&c▶ Right-Click: Decline Application"
@@ -626,8 +626,8 @@ gui:
     truce_item_name: "&f🕊 Truce Request: &e{TEAM}"
     truce_item_lore:
       - "&7Requesting Team: &e{TEAM}"
-      - "&7Expires in: &e{REMAINING} &7seconds"
-      - "&7Ceasefire activates &a{PROTECTION}s &7post-war protection"
+      - "&7Expires in: &e{REMAINING}"
+      - "&7Ceasefire activates &a{PROTECTION} &7post-war protection"
       - "&7Blocks all mutual damage during protection"
       - ""
       - "&a▶ Left-Click: Accept Truce (End War & Start Protection)"
@@ -685,7 +685,7 @@ gui:
     player_item_already_invited_name: "&e👤 {PLAYER}"
     player_item_already_invited_lore:
       - "&7Status: &eInvite sent"
-      - "&7Expires in: &e{REMAINING}s"
+      - "&7Expires in: &e{REMAINING}"
       - "&6⚠ Waiting for response"
     no_players_name: "&7(No Available Online Players)"
     no_players_lore:
@@ -772,6 +772,8 @@ gui:
       - "&e▶ Click to enter manual mode"
     chat_prompt_ally: "&b[BalancedTeam] &ePlease type the team name to ally with (type &ccancel &eto exit):"
     chat_prompt_enemy: "&b[BalancedTeam] &ePlease type the team name to declare war on (type &ccancel &eto exit):"
+    chat_prompt_suggest_ally: "&a[Click to autofill command: /team ally add <team>]"
+    chat_prompt_suggest_enemy: "&a[Click to autofill command: /team enemy add <team>]"
     back_button: "&c« Back"
     prev_page: "&a« Prev Page ({PAGE})"
     next_page: "&aNext Page ({PAGE}) »"

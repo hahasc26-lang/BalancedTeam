@@ -209,7 +209,54 @@ public class ClientLanguageManager {
             return clientDefaultLanguage != null ? clientDefaultLanguage : normalizeCode(DEFAULT_LANGUAGE);
         }
 
+        String matched = findMatchingLanguageCode(rawCode);
+        if (matched != null) {
+            return matched;
+        }
+
+        // 3. 回退到客户端配置的默认语言
+        if (clientDefaultLanguage != null && languageConfigs.containsKey(clientDefaultLanguage)) {
+            return clientDefaultLanguage;
+        }
+
+        // 4. 回退到服务端语言
+        if (plugin.getServerLanguageManager() != null) {
+            String serverLang = plugin.getServerLanguageManager().getServerLanguage();
+            if (serverLang != null && languageConfigs.containsKey(serverLang)) {
+                return serverLang;
+            }
+        }
+
+        // 5. 终极兜底
+        if (languageConfigs.containsKey("en_us")) {
+            return "en_us";
+        }
+        if (languageConfigs.containsKey("zh_cn")) {
+            return "zh_cn";
+        }
+        if (!languageConfigs.isEmpty()) {
+            return languageConfigs.keySet().iterator().next();
+        }
+
+        return normalizeCode(DEFAULT_LANGUAGE);
+    }
+
+    /**
+     * 查找与输入代码匹配的已加载语言包，不回退到默认语言。
+     * 匹配顺序：精确匹配 -> 已加载语言包的前缀模糊匹配。
+     *
+     * @param rawCode 玩家输入的语言代码
+     * @return 匹配到的规范化语言代码；没有匹配时返回 {@code null}
+     */
+    public String findMatchingLanguageCode(String rawCode) {
+        if (rawCode == null || rawCode.trim().isEmpty()) {
+            return null;
+        }
+
         String normalized = normalizeCode(rawCode);
+        if (normalized.isEmpty()) {
+            return null;
+        }
 
         // 1. 精确匹配
         if (languageConfigs.containsKey(normalized)) {
@@ -238,31 +285,7 @@ public class ClientLanguageManager {
             }
         }
 
-        // 3. 回退到客户端配置的默认语言
-        if (clientDefaultLanguage != null && languageConfigs.containsKey(clientDefaultLanguage)) {
-            return clientDefaultLanguage;
-        }
-
-        // 4. 回退到服务端语言
-        if (plugin.getServerLanguageManager() != null) {
-            String serverLang = plugin.getServerLanguageManager().getServerLanguage();
-            if (serverLang != null && languageConfigs.containsKey(serverLang)) {
-                return serverLang;
-            }
-        }
-
-        // 5. 终极兜底
-        if (languageConfigs.containsKey("en_us")) {
-            return "en_us";
-        }
-        if (languageConfigs.containsKey("zh_cn")) {
-            return "zh_cn";
-        }
-        if (!languageConfigs.isEmpty()) {
-            return languageConfigs.keySet().iterator().next();
-        }
-
-        return normalizeCode(DEFAULT_LANGUAGE);
+        return null;
     }
 
     /**

@@ -8,6 +8,7 @@ import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.chat.hover.content.Text;
 import org.bukkit.entity.Player;
 
+import java.util.Collections;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -44,8 +45,11 @@ public class ChatInputManager {
      * @param promptMessage 提示给玩家的信息
      * @param onInput       输入成功回调
      * @param onCancel      取消或超时回调
+     * @param suggestCommand 点击建议文本时填入聊天栏的命令
+     * @param suggestTextKey 建议文本的语言键
      */
-    public void requestInput(Player player, String promptMessage, Consumer<String> onInput, Runnable onCancel) {
+    public void requestInput(Player player, String promptMessage, Consumer<String> onInput, Runnable onCancel,
+                             String suggestCommand, String suggestTextKey) {
         UUID uuid = player.getUniqueId();
         cancel(player, false);
 
@@ -67,12 +71,18 @@ public class ChatInputManager {
         // 发送提示文本与可点击的快速填入建议
         MessageUtil.sendMessage(player, promptMessage);
 
-        String suggestText = plugin.getConfigManager().getRawMessage(player, "gui.player_select.chat_prompt_suggest");
+        if (suggestCommand == null || suggestCommand.trim().isEmpty()
+                || suggestTextKey == null || suggestTextKey.trim().isEmpty()) {
+            return;
+        }
+
+        String suggestText = plugin.getConfigManager().getRawMessage(player, suggestTextKey);
         if (suggestText != null && !suggestText.isEmpty()) {
             try {
                 TextComponent suggestComp = new TextComponent(MessageUtil.color(suggestText));
-                suggestComp.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/team invite "));
-                String hoverText = plugin.getConfigManager().getRawMessage(player, "chat_input_suggest_hover");
+                suggestComp.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, suggestCommand));
+                String hoverText = plugin.getConfigManager().getRawMessage(player, "chat_input_suggest_hover",
+                        Collections.singletonMap("COMMAND", suggestCommand.trim()));
                 if (hoverText != null && !hoverText.isEmpty()) {
                     suggestComp.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(MessageUtil.color(hoverText))));
                 }

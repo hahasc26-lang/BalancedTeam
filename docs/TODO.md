@@ -8,7 +8,7 @@
 
 ## P1 — 明显错误 / 直接误导用户
 
-- [ ] **P1-1 时间占位符单位重复（"30 sec 秒" 类问题，约 15 处）**
+- [x] **P1-1 时间占位符单位重复（"30 sec 秒" 类问题，约 15 处）**
   - 现象：`TimeUtil.formatDuration()` 填充 `{TIME}`/`{TIMEOUT}`/`{REMAINING}`/`{COOLDOWN}`/`{PROTECTION}` 时输出自带单位（如 `30秒`、`5min`、`1小时30分`），但语言模板又在占位符后硬编码"秒 / seconds / s"，渲染出"30秒 秒""1小时 秒""Expires in: 50min seconds""activates 30mins"等。
   - 涉及键（zh_CN 为例如此，en_US / zh_TW 同样存在）：
     - `cooldown`（`src/main/resources/lang/zh_CN.yml:19`）`请在 &e{TIME} &c秒后再试`
@@ -27,7 +27,7 @@
   - 修复建议（二选一）：方案 A（推荐）删除语言模板中硬编码的"秒/seconds/s"，统一信任 `formatDuration` 输出；方案 B 改为传入裸数字 `String.valueOf(seconds)`，但会失去"1小时30分"复合格式化能力，不推荐。
   - 附带不一致：`src/main/java/com/balancedteam/gui/NotificationGui.java:461` 的 `bcProtMap.put("TIME", String.valueOf(protectionSeconds))` 传裸秒数，而同文件 `:478` 传格式化字符串，同一个键两种格式，修复时需统一。
 
-- [ ] **P1-2 异步操作失败完全静默（玩家点击后无任何反馈）**
+- [x] **P1-2 异步操作失败完全静默（玩家点击后无任何反馈）**
   - 现象：数据库/业务返回 `false` 时既不发消息也不播错误音效，玩家会以为"卡了"。
   - 涉及位置：
     - `src/main/java/com/balancedteam/command/TeamCommand.java:666-671`：`/team ff on/off` 切换失败（冷却竞态）→ 无响应
@@ -39,19 +39,19 @@
     - `src/main/java/com/balancedteam/gui/ConfirmGui.java:307-310`：解散团队 `thenRun` 无失败分支 → 数据库异常时队长以为已解散
   - 修复建议：所有 `thenAccept(success -> ...)` 补齐 `else { SoundUtil.playError + database_error 消息 }`（参照 `src/main/java/com/balancedteam/command/TeamCommand.java:1036-1039` 停战请求的写法）。
 
-- [ ] **P1-3 接受邀请时"先消耗邀请、后检查满员"，导致邀请被白白吞掉**
+- [x] **P1-3 接受邀请时"先消耗邀请、后检查满员"，导致邀请被白白吞掉**
   - 现象：`src/main/java/com/balancedteam/command/TeamCommand.java:392-404` 中 `consumeInvite()` 成功后才发现队伍已满并报错，邀请已被删除，玩家需重新求邀请；`src/main/java/com/balancedteam/gui/NotificationGui.java:168-183` 有同样的顺序问题。
   - 修复建议：把 `maxMembers` 检查移到 `consumeInvite` 之前（两处 GUI/命令路径顺序应一致）。
 
-- [ ] **P1-4 `/teamlang <错误代码>` 永不报"语言不存在"，静默切换到默认语言**
+- [x] **P1-4 `/teamlang <错误代码>` 永不报"语言不存在"，静默切换到默认语言**
   - 现象：`src/main/java/com/balancedteam/command/TeamLangCommand.java:153-160` 的 `resolveLanguageCode()` 在完全匹配失败时会回退到默认语言（`src/main/java/com/balancedteam/manager/ClientLanguageManager.java:241-265`），因此随后的 `exists` 检查恒为 true，`lang_not_found` 成为死代码。玩家输入 `/teamlang fr_FR` 会收到"已成功切换为 English"。
   - 修复建议：`setLanguage` 中先做严格匹配（`languageConfigs.containsKey(normalizeCode(rawCode))` + 前缀匹配白名单），失败直接返回 `lang_not_found`。
 
-- [ ] **P1-5 拒绝不存在的邀请也提示"已拒绝"**
+- [x] **P1-5 拒绝不存在的邀请也提示"已拒绝"**
   - 现象：`src/main/java/com/balancedteam/command/TeamCommand.java:426-440`，`/team reject <不存在的队>` 时 `team == null` 仍发送 `team_invite_rejected`。
   - 修复建议：应提示 `team_invite_no_pending`。
 
-- [ ] **P1-6 聊天手动输入模式的"点击填入命令"硬编码为邀请命令**
+- [x] **P1-6 聊天手动输入模式的"点击填入命令"硬编码为邀请命令**
   - 现象：`src/main/java/com/balancedteam/manager/ChatInputManager.java:70-74` 的 suggest 组件固定 `ClickEvent(SUGGEST_COMMAND, "/team invite ")`，提示文案固定读取 `gui.player_select.chat_prompt_suggest`。但 `src/main/java/com/balancedteam/gui/TeamSelectGui.java:257`（结盟/宣战输入团队名）复用同一 `requestInput`，点击自动填入的却是 `/team invite <玩家名>`。
   - 修复建议：`requestInput` 增加 `suggestCommand` / `suggestTextKey` 参数，由各调用方传入（`/team ally add `、`/team enemy add `）。
 
@@ -142,7 +142,7 @@
 
 ## 保持亮点（勿回归）
 
-- 三语言文件 323 键零缺失、占位符零差异（脚本比对验证）；
+- 三语言文件键集合完整、占位符零差异（脚本比对验证）；
 - 语言解析五级回退链（精确 → 前缀模糊 → 客户端默认 → 服务端 → 兜底）设计完善；
 - GUI 防物品提取（`src/main/java/com/balancedteam/listener/GuiListener.java:26-40`）、一次性确认按钮、状态二次校验（`src/main/java/com/balancedteam/gui/ConfirmGui.java:294-299`）严谨；
 - 伤害拦截消息 1.5s 冷却防刷屏（`src/main/java/com/balancedteam/listener/DamageListener.java:522-534`）；

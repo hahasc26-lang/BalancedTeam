@@ -103,6 +103,9 @@ public class AllyManageGui {
                                 }
                             }
                             holder.refresh(player);
+                        } else {
+                            SoundUtil.playError(player);
+                            MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "database_error"));
                         }
                     });
                 });

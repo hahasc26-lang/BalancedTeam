@@ -304,9 +304,14 @@ public class ConfirmGui {
                     return;
                 }
                 // 执行解散
-                plugin.getTeamManager().disbandTeam(currentTeam).thenRun(() -> {
-                    SoundUtil.playWarning(player);
-                    MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_disband_success"));
+                plugin.getTeamManager().disbandTeam(currentTeam).whenComplete((ignored, error) -> {
+                    if (error == null) {
+                        SoundUtil.playWarning(player);
+                        MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_disband_success"));
+                    } else {
+                        SoundUtil.playError(player);
+                        MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "database_error"));
+                    }
                 });
 
             } else if (mode == Mode.LEAVE) {

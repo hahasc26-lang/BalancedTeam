@@ -16,7 +16,7 @@ no_permission: "&c你没有权限执行此操作！"
 player_only: "&c此指令只能由玩家执行！"
 reload_success: "&a插件配置及语言文件已成功重载！"
 database_error: "&c数据库操作失败，请联系管理员查看后台日志！"
-cooldown: "&c该操作冷却中，请在 &e{TIME} &c秒后再试！"
+cooldown: "&c该操作冷却中，请在 &e{TIME}&c后再试！"
 unknown_command: "&c未知子指令，请输入 &e/team help &c查看帮助。"
 target_player_not_found: "&c未找到在线玩家: &e{PLAYER}"
 
@@ -72,7 +72,7 @@ usage_invite: "&c使用方法: /team invite <玩家名>"
 usage_accept: "&c使用方法: /team accept <团队名称>"
 usage_reject: "&c使用方法: /team reject <团队名称>"
 team_invite_sent: "&a已向玩家 &e{PLAYER} &a发送入队邀请！"
-team_invite_received: "&b团队 &e{TEAM} &b邀请你加入！输入 &a/team accept {TEAM} &b接受，或 &c/team reject {TEAM} &b拒绝 ({TIMEOUT}秒内有效)。"
+team_invite_received: "&b团队 &e{TEAM} &b邀请你加入！输入 &a/team accept {TEAM} &b接受，或 &c/team reject {TEAM} &b拒绝 ({TIMEOUT}内有效)。"
 team_invite_already_sent: "&c你已经向该玩家发送过邀请了，请等待对方回应！"
 team_invite_no_pending: "&c你没有收到来自团队 &e{TEAM} &c的邀请或邀请已过期！"
 team_invite_rejected: "&e你已拒绝来自团队 &e{TEAM} &c的邀请。"
@@ -88,7 +88,7 @@ team_apply_target_in_team: "&c申请人 &e{PLAYER} &c已经加入了其他团队
 team_apply_rejected: "&e已拒绝玩家 &f{PLAYER} &e的入队申请。"
 team_apply_rejected_notify: "&c你向团队 &e{TEAM} &c发送的入队申请已被管理员拒绝。"
 team_apply_accepted_notify: "&a🎉 恭喜！你向团队 &e{TEAM} &a发送的入队申请已被批准！你已成功加入团队。"
-team_applicant_on_cooldown: "&c申请人 &e{PLAYER} &c处于退队冷却中，还剩 &e{TIME} &c秒！"
+team_applicant_on_cooldown: "&c申请人 &e{PLAYER} &c处于退队冷却中，还剩 &e{TIME}&c！"
 
 # -------------------------------------------------------------------
 # 退出与踢出
@@ -133,7 +133,7 @@ team_crystal_ff_protected: "&c友伤保护：你的末影水晶爆炸无法伤�
 ally_crystal_ff_protected: "&c同盟保护：你的末影水晶爆炸无法伤害盟友成员 &e{PLAYER}&c！"
 team_crystal_protected: "&c水晶保护：你无法破坏同队成员 &e{PLAYER}&c 放置的末影水晶！"
 ally_crystal_protected: "&c同盟保护：你无法破坏盟友成员 &e{PLAYER}&c 放置的末影水晶！"
-team_post_war_protected: "&e战后保护：你与团队 &f{TEAM} &e正处于停战保护期 (剩余 {TIME} 秒)，禁止对成员 &f{PLAYER} &e造成伤害！"
+team_post_war_protected: "&e战后保护：你与团队 &f{TEAM} &e正处于停战保护期 (剩余 {TIME})，禁止对成员 &f{PLAYER} &e造成伤害！"
 
 # -------------------------------------------------------------------
 # 同盟机制 (双向同意)
@@ -171,7 +171,7 @@ enemy_add_broadcast: "&c团队 &e{TEAM1} &c向团队 &e{TEAM2} &c宣战！"
 enemy_declared_notify: "&c⚔ 团队 &e{TEAM} &c已向你的团队宣战！已进入敌对状态。"
 enemy_remove_success: "&a已取消对团队 &e{TEAM} &a的敌对标记！"
 enemy_not_enemy: "&c你的团队并没有将 &e{TEAM} &c设为敌对！"
-enemy_post_war_protected: "&c两队正处于战后保护期 (剩余 {TIME} 秒)，保护期内禁止再次向 &e{TEAM} &c宣战！"
+enemy_post_war_protected: "&c两队正处于战后保护期 (剩余 {TIME})，保护期内禁止再次向 &e{TEAM} &c宣战！"
 enemy_cannot_unilateral_remove: "&c敌对关系无法单方面解除！需双方达成停战协议，请使用 &e/team truce request {TEAM} &c发送求和申请。"
 
 # -------------------------------------------------------------------
@@ -192,12 +192,12 @@ truce_cancel_success: "&a已撤销对团队 &e{TEAM} &a的停战求和申请。"
 truce_cancel_no_request: "&c你的团队并未向 &e{TEAM} &c发送过求和申请。"
 truce_established: "&a【停战协议】你的团队与 &e{TEAM} &a已达成停战协议，敌对关系正式解除！"
 truce_established_broadcast: "&a🕊 团队 &e{TEAM1} &a与团队 &e{TEAM2} &a达成停战协议，敌对关系正式解除！"
-truce_protection_started: "&e🛡 两队已进入战后保护期 (持续 {TIME} 秒)，期间双方成员互免一切伤害！"
+truce_protection_started: "&e🛡 两队已进入战后保护期 (持续 {TIME})，期间双方成员互免一切伤害！"
 truce_list_header: "&b======= &e停战求和与保护状态 &b======="
 truce_list_empty: "&7当前没有待处理的求和申请或生效中的战后保护。"
-truce_list_request_item: "&7- 收到求和申请: 来自团队 &f{TEAM} &8(剩余 {TIME} 秒) &a[/team truce accept {TEAM}]"
-truce_list_sent_item: "&7- 发出求和申请: 发往团队 &f{TEAM} &8(剩余 {TIME} 秒) &c[/team truce cancel {TEAM}]"
-truce_list_protection_item: "&7- 战后保护生效中: 与团队 &f{TEAM} &8(剩余保护 {TIME} 秒)"
+truce_list_request_item: "&7- 收到求和申请: 来自团队 &f{TEAM} &8(剩余 {TIME}) &a[/team truce accept {TEAM}]"
+truce_list_sent_item: "&7- 发出求和申请: 发往团队 &f{TEAM} &8(剩余 {TIME}) &c[/team truce cancel {TEAM}]"
+truce_list_protection_item: "&7- 战后保护生效中: 与团队 &f{TEAM} &8(剩余保护 {TIME})"
 
 # -------------------------------------------------------------------
 # 聊天与监听系统
@@ -210,7 +210,7 @@ spy_toggle_on: "&a[监听] 管理员团队聊天监听已开启！"
 spy_toggle_off: "&c[监听] 管理员团队聊天监听已关闭！"
 chat_input_timeout: "&7[BalancedTeam] 输入已超时取消。"
 chat_input_cancelled: "&7已取消输入。"
-chat_input_suggest_hover: "&7点击自动在聊天栏填入 /team invite "
+chat_input_suggest_hover: "&7点击自动在聊天栏填入 {COMMAND}"
 
 # -------------------------------------------------------------------
 # 管理员指令提示
@@ -403,7 +403,7 @@ gui:
     ff_status_on: "&c开启 (互相可造成伤害)"
     ff_status_off: "&a关闭 (互相免疫伤害)"
     ff_status_prefix: "&7当前状态: "
-    ff_leader_tip: "&e▶ 点击切换友伤状态 (冷却: {COOLDOWN}秒)"
+    ff_leader_tip: "&e▶ 点击切换友伤状态 (冷却: {COOLDOWN})"
     ff_non_leader_tip: "&c✖ 仅队长有权修改此设置"
     ff_disabled_tip: "&c✖ 服务器已锁定友伤开启，禁止修改"
     invite_item_name: "&a✉ 邀请成员"
@@ -411,7 +411,7 @@ gui:
       - "&7点击打开在线玩家列表直接发送邀请"
       - "&7支持一键邀请在线玩家或输入名称"
       - ""
-      - "&7提示: 被邀请玩家有 &e{TIMEOUT} &7秒时间确认。"
+      - "&7提示: 被邀请玩家需在 &e{TIMEOUT} &7内确认。"
       - ""
       - "&e▶ 点击打开玩家选择界面"
     disband_item_name: "&c✖ 解散团队"
@@ -598,7 +598,7 @@ gui:
     invite_item_lore:
       - "&7邀请人: &f{INVITER}"
       - "&7团队人数: &a{COUNT} &7/ &f{MAX}"
-      - "&7有效时间剩余: &e{REMAINING} &7秒"
+      - "&7有效时间剩余: &e{REMAINING}"
       - ""
       - "&a▶ 左键点击接受邀请加入"
       - "&c▶ 右键点击拒绝该邀请"
@@ -618,7 +618,7 @@ gui:
     application_item_lore:
       - "&7申请玩家: &e{PLAYER}"
       - "&7当前本队人数: &a{COUNT} &7/ &f{MAX}"
-      - "&7有效时间剩余: &e{REMAINING} &7秒"
+      - "&7有效时间剩余: &e{REMAINING}"
       - ""
       - "&a▶ 左键点击: 批准入队"
       - "&c▶ 右键点击: 拒绝申请"
@@ -626,8 +626,8 @@ gui:
     truce_item_name: "&f🕊 停战求和申请: &e{TEAM}"
     truce_item_lore:
       - "&7发起队伍: &e{TEAM}"
-      - "&7有效时间剩余: &e{REMAINING} &7秒"
-      - "&7停战后将进入 &a{PROTECTION}秒 &7战后保护期"
+      - "&7有效时间剩余: &e{REMAINING}"
+      - "&7停战后将进入 &a{PROTECTION} &7战后保护期"
       - "&7保护期内双方免除一切互相伤害"
       - ""
       - "&a▶ 左键点击: 同意求和 (停战 & 开启战后保护)"
@@ -685,7 +685,7 @@ gui:
     player_item_already_invited_name: "&e👤 {PLAYER}"
     player_item_already_invited_lore:
       - "&7状态: &e已发送入队邀请"
-      - "&7剩余有效时间: &e{REMAINING}秒"
+      - "&7剩余有效时间: &e{REMAINING}"
       - "&6⚠ 正在等待对方回应"
     no_players_name: "&7(暂无可邀请的在线玩家)"
     no_players_lore:
@@ -772,6 +772,8 @@ gui:
       - "&e▶ 点击进入手动输入模式"
     chat_prompt_ally: "&b[BalancedTeam] &e请在聊天框中输入要结盟的团队名 (输入 &ccancel &e取消):"
     chat_prompt_enemy: "&b[BalancedTeam] &e请在聊天框中输入要宣战的团队名 (输入 &ccancel &e取消):"
+    chat_prompt_suggest_ally: "&a[点此自动填入指令: /team ally add <团队名>]"
+    chat_prompt_suggest_enemy: "&a[点此自动填入指令: /team enemy add <团队名>]"
     back_button: "&c« 返回管理"
     prev_page: "&a« 上一页 ({PAGE})"
     next_page: "&a下一页 ({PAGE}) »"

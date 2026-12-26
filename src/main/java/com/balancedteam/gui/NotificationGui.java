@@ -165,20 +165,20 @@ public class NotificationGui {
                             return;
                         }
 
+                        if (targetTeam.getMemberCount() >= plugin.getConfigManager().getMaxMembers()) {
+                            SoundUtil.playError(player);
+                            Map<String, String> maxMap = new HashMap<>();
+                            maxMap.put("MAX", String.valueOf(plugin.getConfigManager().getMaxMembers()));
+                            MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_invite_max_members", maxMap));
+                            return;
+                        }
+
                         if (!plugin.getInviteManager().consumeInvite(player.getUniqueId(), targetTeam.getId())) {
                             SoundUtil.playError(player);
                             Map<String, String> noMap = new HashMap<>();
                             noMap.put("TEAM", targetTeam.getName());
                             MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_invite_no_pending", noMap));
                             holder.refresh(player);
-                            return;
-                        }
-
-                        if (targetTeam.getMemberCount() >= plugin.getConfigManager().getMaxMembers()) {
-                            SoundUtil.playError(player);
-                            Map<String, String> maxMap = new HashMap<>();
-                            maxMap.put("MAX", String.valueOf(plugin.getConfigManager().getMaxMembers()));
-                            MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_invite_max_members", maxMap));
                             return;
                         }
 
@@ -295,6 +295,9 @@ public class NotificationGui {
                                         MessageUtil.sendMessage(online, plugin.getConfigManager().getMessage(online, "ally_established_broadcast", broadcastMap));
                                     }
                                     holder.refresh(player);
+                                } else {
+                                    SoundUtil.playError(player);
+                                    MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "database_error"));
                                 }
                             });
                         }
@@ -458,7 +461,7 @@ public class NotificationGui {
                                     bcMap.put("TEAM2", currentTeam.getName());
 
                                     Map<String, String> bcProtMap = new HashMap<>();
-                                    bcProtMap.put("TIME", String.valueOf(protectionSeconds));
+                                    bcProtMap.put("TIME", TimeUtil.formatDuration(player, protectionSeconds));
 
                                     // 全服广播停战
                                     for (Player p : Bukkit.getOnlinePlayers()) {

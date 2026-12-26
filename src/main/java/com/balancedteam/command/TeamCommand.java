@@ -389,17 +389,17 @@ public class TeamCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if (!plugin.getInviteManager().consumeInvite(player.getUniqueId(), team.getId())) {
-            Map<String, String> map = new HashMap<>();
-            map.put("TEAM", team.getName());
-            MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_invite_no_pending", map));
-            return;
-        }
-
         if (team.getMemberCount() >= plugin.getConfigManager().getMaxMembers()) {
             Map<String, String> map = new HashMap<>();
             map.put("MAX", String.valueOf(plugin.getConfigManager().getMaxMembers()));
             MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_invite_max_members", map));
+            return;
+        }
+
+        if (!plugin.getInviteManager().consumeInvite(player.getUniqueId(), team.getId())) {
+            Map<String, String> map = new HashMap<>();
+            map.put("TEAM", team.getName());
+            MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_invite_no_pending", map));
             return;
         }
 
@@ -429,13 +429,15 @@ public class TeamCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        Team team = plugin.getTeamManager().getTeamByName(args[1]);
-        if (team != null) {
-            plugin.getInviteManager().removeInvite(player.getUniqueId(), team.getId());
-        }
-
         Map<String, String> map = new HashMap<>();
         map.put("TEAM", args[1]);
+        Team team = plugin.getTeamManager().getTeamByName(args[1]);
+        if (team == null || !plugin.getInviteManager().hasValidInvite(player.getUniqueId(), team.getId())) {
+            MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_invite_no_pending", map));
+            return;
+        }
+
+        plugin.getInviteManager().removeInvite(player.getUniqueId(), team.getId());
         MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "team_invite_rejected", map));
     }
 
@@ -667,6 +669,9 @@ public class TeamCommand implements CommandExecutor, TabCompleter {
             if (success) {
                 String key = enable ? "team_ff_toggle_on" : "team_ff_toggle_off";
                 MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, key));
+            } else {
+                SoundUtil.playError(player);
+                MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "database_error"));
             }
         });
     }
@@ -784,6 +789,9 @@ public class TeamCommand implements CommandExecutor, TabCompleter {
                                     MessageUtil.sendMessage(targetLeader,
                                             plugin.getConfigManager().getMessage(targetLeader, "ally_established", m2));
                                 }
+                            } else {
+                                SoundUtil.playError(player);
+                                MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "database_error"));
                             }
                         });
                 break;
@@ -802,6 +810,9 @@ public class TeamCommand implements CommandExecutor, TabCompleter {
                         map.put("TEAM", targetTeam.getName());
                         MessageUtil.sendMessage(player,
                                 plugin.getConfigManager().getMessage(player, "ally_remove_success", map));
+                    } else {
+                        SoundUtil.playError(player);
+                        MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "database_error"));
                     }
                 });
                 break;
@@ -900,6 +911,9 @@ public class TeamCommand implements CommandExecutor, TabCompleter {
                             MessageUtil.sendMessage(p, plugin.getConfigManager().getMessage(p, "enemy_declared_notify", enemyNotify));
                         }
                     }
+                } else {
+                    SoundUtil.playError(player);
+                    MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "database_error"));
                 }
             });
         } else if (action.equals("remove")) {

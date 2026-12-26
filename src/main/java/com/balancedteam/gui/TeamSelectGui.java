@@ -254,6 +254,10 @@ public class TeamSelectGui {
             player.closeInventory();
             String promptKey = (mode == SelectMode.ALLY) ? GuiConfigKeys.TEAM_SELECT_CHAT_PROMPT_ALLY : GuiConfigKeys.TEAM_SELECT_CHAT_PROMPT_ENEMY;
             String prompt = plugin.getConfigManager().getRawMessage(player, promptKey);
+            String suggestCommand = (mode == SelectMode.ALLY) ? "/team ally add " : "/team enemy add ";
+            String suggestTextKey = (mode == SelectMode.ALLY)
+                    ? GuiConfigKeys.TEAM_SELECT_CHAT_PROMPT_SUGGEST_ALLY
+                    : GuiConfigKeys.TEAM_SELECT_CHAT_PROMPT_SUGGEST_ENEMY;
             plugin.getChatInputManager().requestInput(player, prompt, targetTeamName -> {
                 if (mode == SelectMode.ALLY) {
                     executeAllyRequestByName(plugin, player, myTeam, targetTeamName);
@@ -266,7 +270,7 @@ public class TeamSelectGui {
                 } else {
                     EnemyManageGui.open(plugin, player, 1);
                 }
-            });
+            }, suggestCommand, suggestTextKey);
         });
 
         // 返回按钮 (槽位 49)

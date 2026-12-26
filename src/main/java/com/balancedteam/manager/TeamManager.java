@@ -182,36 +182,8 @@ public class TeamManager {
     public CompletableFuture<Void> disbandTeam(Team team) {
         if (team == null) return CompletableFuture.completedFuture(null);
 
-        // 记录退队冷却时间 (防背叛/跳槽反水)
-        long cooldown = plugin.getConfigManager().getLeaveTeamCooldown();
-        long expireTime = System.currentTimeMillis() + (cooldown * 1000L);
-
-        // 通知队员并清理内存
-        for (UUID uuid : team.getMembers().keySet()) {
-            playerTeamMap.remove(uuid);
-            if (cooldown > 0) {
-                leaveTeamCooldowns.put(uuid, expireTime);
-            }
-            Player p = Bukkit.getPlayer(uuid);
-            if (p != null && p.isOnline()) {
-                Map<String, String> map = new HashMap<>();
-                map.put("TEAM", team.getName());
-                MessageUtil.sendMessage(p, plugin.getConfigManager().getMessage(p, "team_disband_broadcast", map));
-            }
-        }
-        if (team.getLeaderUuid() != null && cooldown > 0) {
-            leaveTeamCooldowns.put(team.getLeaderUuid(), expireTime);
-        }
-
-        teamsById.remove(team.getId());
-        teamsByName.remove(team.getName().toLowerCase());
-
-        // 清理外交关系、入队邀请与入队申请内存
-        plugin.getRelationManager().onTeamDisbanded(team.getId());
-        plugin.getInviteManager().onTeamDisbanded(team.getId());
-        plugin.getApplicationManager().onTeamDisbanded(team.getId());
-
-        // 异步在同一个事务中级联删除所有关联表数据
+        // 先在同一事务中级联删除数据库数据，成功后再清理内存并通知玩家，
+        // 避免数据库异常时团队已被提前移除、玩家误以为解散成功。
         return plugin.getDatabaseManager().runTransaction(conn -> {
             String pfx = plugin.getDatabaseManager().getTablePrefix();
             try (PreparedStatement ps1 = conn.prepareStatement("DELETE FROM `" + pfx + "teams` WHERE `id` = ?");
@@ -240,6 +212,35 @@ public class TeamManager {
                 ps6.setInt(1, team.getId());
                 ps6.executeUpdate();
             }
+        }).thenRun(() -> {
+            // 记录退队冷却时间 (防背叛/跳槽反水)
+            long cooldown = plugin.getConfigManager().getLeaveTeamCooldown();
+            long expireTime = System.currentTimeMillis() + (cooldown * 1000L);
+
+            // 通知队员并清理内存
+            for (UUID uuid : team.getMembers().keySet()) {
+                playerTeamMap.remove(uuid);
+                if (cooldown > 0) {
+                    leaveTeamCooldowns.put(uuid, expireTime);
+                }
+                Player p = Bukkit.getPlayer(uuid);
+                if (p != null && p.isOnline()) {
+                    Map<String, String> map = new HashMap<>();
+                    map.put("TEAM", team.getName());
+                    MessageUtil.sendMessage(p, plugin.getConfigManager().getMessage(p, "team_disband_broadcast", map));
+                }
+            }
+            if (team.getLeaderUuid() != null && cooldown > 0) {
+                leaveTeamCooldowns.put(team.getLeaderUuid(), expireTime);
+            }
+
+            teamsById.remove(team.getId());
+            teamsByName.remove(team.getName().toLowerCase());
+
+            // 清理外交关系、入队邀请与入队申请内存
+            plugin.getRelationManager().onTeamDisbanded(team.getId());
+            plugin.getInviteManager().onTeamDisbanded(team.getId());
+            plugin.getApplicationManager().onTeamDisbanded(team.getId());
         });
     }
 

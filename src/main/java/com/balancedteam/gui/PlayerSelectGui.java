@@ -211,7 +211,9 @@ public class PlayerSelectGui {
             String prompt = plugin.getConfigManager().getRawMessage(player, GuiConfigKeys.PLAYER_SELECT_CHAT_PROMPT);
             plugin.getChatInputManager().requestInput(player, prompt, targetName -> {
                 executeInviteByName(plugin, player, team, targetName);
-            }, () -> TeamMenuGui.open(plugin, player));
+            }, () -> TeamMenuGui.open(plugin, player),
+                    "/team invite ",
+                    GuiConfigKeys.PLAYER_SELECT_CHAT_PROMPT_SUGGEST);
         });
 
         // 返回按钮 (槽位 49)

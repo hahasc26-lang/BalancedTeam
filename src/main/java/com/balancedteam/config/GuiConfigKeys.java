@@ -194,6 +194,7 @@ public final class GuiConfigKeys {
     public static final String PLAYER_SELECT_MANUAL_INPUT_NAME = "gui.player_select.manual_input_name";
     public static final String PLAYER_SELECT_MANUAL_INPUT_LORE = "gui.player_select.manual_input_lore";
     public static final String PLAYER_SELECT_CHAT_PROMPT = "gui.player_select.chat_prompt";
+    public static final String PLAYER_SELECT_CHAT_PROMPT_SUGGEST = "gui.player_select.chat_prompt_suggest";
     public static final String PLAYER_SELECT_BACK_BUTTON = "gui.player_select.back_button";
     public static final String PLAYER_SELECT_PREV_PAGE = "gui.player_select.prev_page";
     public static final String PLAYER_SELECT_NEXT_PAGE = "gui.player_select.next_page";
@@ -240,6 +241,8 @@ public final class GuiConfigKeys {
     public static final String TEAM_SELECT_MANUAL_INPUT_LORE = "gui.team_select.manual_input_lore";
     public static final String TEAM_SELECT_CHAT_PROMPT_ALLY = "gui.team_select.chat_prompt_ally";
     public static final String TEAM_SELECT_CHAT_PROMPT_ENEMY = "gui.team_select.chat_prompt_enemy";
+    public static final String TEAM_SELECT_CHAT_PROMPT_SUGGEST_ALLY = "gui.team_select.chat_prompt_suggest_ally";
+    public static final String TEAM_SELECT_CHAT_PROMPT_SUGGEST_ENEMY = "gui.team_select.chat_prompt_suggest_enemy";
     public static final String TEAM_SELECT_BACK_BUTTON = "gui.team_select.back_button";
     public static final String TEAM_SELECT_PREV_PAGE = "gui.team_select.prev_page";
     public static final String TEAM_SELECT_NEXT_PAGE = "gui.team_select.next_page";

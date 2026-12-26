@@ -62,11 +62,16 @@ public class TeamAdminCommand implements CommandExecutor, TabCompleter {
                             plugin.getConfigManager().getMessage(sender, "admin_team_not_found", map));
                     return true;
                 }
-                plugin.getTeamManager().disbandTeam(team).thenRun(() -> {
-                    Map<String, String> map = new HashMap<>();
-                    map.put("TEAM", team.getName());
-                    MessageUtil.sendMessage(sender,
-                            plugin.getConfigManager().getMessage(sender, "admin_force_disband_success", map));
+                plugin.getTeamManager().disbandTeam(team).whenComplete((ignored, error) -> {
+                    if (error == null) {
+                        Map<String, String> map = new HashMap<>();
+                        map.put("TEAM", team.getName());
+                        MessageUtil.sendMessage(sender,
+                                plugin.getConfigManager().getMessage(sender, "admin_force_disband_success", map));
+                    } else {
+                        MessageUtil.sendMessage(sender,
+                                plugin.getConfigManager().getMessage(sender, "database_error"));
+                    }
                 });
                 break;
 

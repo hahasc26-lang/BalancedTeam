@@ -187,6 +187,9 @@ public class TeamMenuGui {
                     MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, msgKey));
                     SoundUtil.playSuccess(player);
                     holder.refresh(player);
+                } else {
+                    SoundUtil.playError(player);
+                    MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "database_error"));
                 }
             });
         });

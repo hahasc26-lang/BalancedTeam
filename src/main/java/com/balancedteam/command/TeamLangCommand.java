@@ -150,9 +150,8 @@ public class TeamLangCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        String resolved = langMgr.resolveLanguageCode(rawCode);
-        boolean exists = langMgr.getAvailableLanguages().stream().anyMatch(m -> m.get("code").equalsIgnoreCase(resolved));
-        if (!exists) {
+        String resolved = langMgr.findMatchingLanguageCode(rawCode);
+        if (resolved == null) {
             Map<String, String> map = new HashMap<>();
             map.put("CODE", rawCode);
             MessageUtil.sendMessage(player, plugin.getConfigManager().getMessage(player, "lang_not_found", map));
@@ -350,4 +349,3 @@ public class TeamLangCommand implements CommandExecutor, TabCompleter {
         return Collections.emptyList();
     }
 }
-
