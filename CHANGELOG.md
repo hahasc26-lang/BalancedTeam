@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.7] - 2026-12-26
+
+### Fixed
+
+- **Duplicate time units removed**: Cooldowns, invite expiry, leave cooldowns, post-war protection and truce lists now render the localized duration string directly, eliminating duplicated units such as "30sec seconds" or "Cooldown: 30secs".
+- **Asynchronous failures now give clear feedback**: Toggling friendly fire, accepting or removing an alliance, declaring war and disbanding a team now show a database error and play the error sound when the database or business check fails; admin force-disband failures also report the database error. Disbanding now clears memory and notifies members only after the database deletion succeeds, so a failed attempt no longer removes the team prematurely.
+- **Full teams no longer consume join invites**: Accepting an invite from a command or the notification center now checks the member limit first; a full team reports the limit without deleting the pending invite.
+- **Unknown language codes are reported**: `/teamlang fr_FR` and other unloaded language codes now show the language-not-found message instead of falsely reporting a successful switch; valid regional prefixes such as `zh_HK` and `en_GB` still resolve to the matching language pack.
+- **Accurate feedback for invalid invite rejection**: Rejecting a missing or expired invite now reports that no pending invite exists instead of claiming it was declined.
+- **Correct chat suggestions for alliance and war input**: When manually entering a team name from the target-team selection screen, the clickable suggestion fills `/team ally add ` or `/team enemy add ` and uses matching prompt and hover text instead of the player-invite command.
+
+---
+
 ## [1.2.6] - 2026-12-11
 
 ### Added
