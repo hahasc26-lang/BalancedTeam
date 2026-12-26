@@ -1,59 +1,31 @@
 # BalancedTeam 待办清单（TODO）
 
-> 来源：`docs/UX-Review-Report.md`（审查日期：2026-12-11；范围：命令反馈、GUI 交互、消息与本地化、音效、冷却与错误提示、配置默认值；方式：静态代码走查 `src/main/java` 全部 60 个类 + en_US / zh_CN / zh_TW 三份语言文件各 323 键交叉比对）。原报告已归档为本清单并删除。
+> 来源：`docs/UX-Review-Report.md`（审查日期：2026-12-11；范围：命令反馈、GUI 交互、消息与本地化、音效、冷却与错误提示、配置默认值；方式：静态代码走查 `src/main/java` 全部 60 个类 + en_US / zh_CN / zh_TW 三份语言文件各 323 键交叉比对）。原报告已归档为本清单并删除；Minecraft 26.4 兼容项依据官方发布说明补充（2026-12-26）。
 >
 > 状态标记：`[ ]` 待处理，`[x]` 已完成。
 
 ---
 
-## P1 — 明显错误 / 直接误导用户
+## P1 — 兼容最新的 Minecraft 26.4
 
-- [x] **P1-1 时间占位符单位重复（"30 sec 秒" 类问题，约 15 处）**
-  - 现象：`TimeUtil.formatDuration()` 填充 `{TIME}`/`{TIMEOUT}`/`{REMAINING}`/`{COOLDOWN}`/`{PROTECTION}` 时输出自带单位（如 `30秒`、`5min`、`1小时30分`），但语言模板又在占位符后硬编码"秒 / seconds / s"，渲染出"30秒 秒""1小时 秒""Expires in: 50min seconds""activates 30mins"等。
-  - 涉及键（zh_CN 为例如此，en_US / zh_TW 同样存在）：
-    - `cooldown`（`src/main/resources/lang/zh_CN.yml:19`）`请在 &e{TIME} &c秒后再试`
-    - `team_invite_received`（`:75`）`({TIMEOUT}秒内有效)`
-    - `team_applicant_on_cooldown`（`:91`）`还剩 &e{TIME} &c秒`
-    - `team_post_war_protected`（`:136`）`(剩余 {TIME} 秒)`
-    - `enemy_post_war_protected`（`:174`）`(剩余 {TIME} 秒)`
-    - `truce_protection_started`（`:195`）`(持续 {TIME} 秒)`
-    - `truce_list_request_item` / `sent_item` / `protection_item`（`:198-200`）`(剩余 {TIME} 秒)`
-    - `gui.menu.ff_leader_tip`（`:386`）`(冷却: {COOLDOWN}秒)`
-    - `gui.menu.invite_item_lore`（`:394`）`有 &e{TIMEOUT} &7秒时间确认`
-    - `gui.notification.invite_item_lore`（`:578`）`有效时间剩余: &e{REMAINING} &7秒`
-    - `gui.notification.application_item_lore` `Expires in: &e{REMAINING} &7seconds`
-    - `gui.notification.truce_item_lore` `activates &a{PROTECTION}s`
-    - `gui.player_select.player_item_already_invited_lore` `Expires in: &e{REMAINING}s`
-  - 修复建议（二选一）：方案 A（推荐）删除语言模板中硬编码的"秒/seconds/s"，统一信任 `formatDuration` 输出；方案 B 改为传入裸数字 `String.valueOf(seconds)`，但会失去"1小时30分"复合格式化能力，不推荐。
-  - 附带不一致：`src/main/java/com/balancedteam/gui/NotificationGui.java:461` 的 `bcProtMap.put("TIME", String.valueOf(protectionSeconds))` 传裸秒数，而同文件 `:478` 传格式化字符串，同一个键两种格式，修复时需统一。
+> 参考：[Minecraft Java Edition 26.4 发布说明](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4)、[PaperMC 26.4 更新说明](https://papermc.io/news/26-4)、[Spigot/BungeeCord 26.4/26.4.1 公告](https://www.spigotmc.org/threads/spigot-bungeecord-26-4-26-4-1.727464)。
 
-- [x] **P1-2 异步操作失败完全静默（玩家点击后无任何反馈）**
-  - 现象：数据库/业务返回 `false` 时既不发消息也不播错误音效，玩家会以为"卡了"。
-  - 涉及位置：
-    - `src/main/java/com/balancedteam/command/TeamCommand.java:666-671`：`/team ff on/off` 切换失败（冷却竞态）→ 无响应
-    - `src/main/java/com/balancedteam/gui/TeamMenuGui.java:184-191`：GUI 友伤开关失败 → 无响应
-    - `src/main/java/com/balancedteam/command/TeamCommand.java:769-788`：`/team ally accept` 失败 → 无响应
-    - `src/main/java/com/balancedteam/command/TeamCommand.java:799-806`：`/team ally remove` 失败 → 无响应
-    - `src/main/java/com/balancedteam/command/TeamCommand.java:887-904`：`/team enemy add` 失败 → 无响应（GUI 路径 `src/main/java/com/balancedteam/gui/TeamSelectGui.java:436-439` 有提示，命令路径没有）
-    - `src/main/java/com/balancedteam/gui/AllyManageGui.java:89-107`：解除同盟失败 → 无响应
-    - `src/main/java/com/balancedteam/gui/ConfirmGui.java:307-310`：解散团队 `thenRun` 无失败分支 → 数据库异常时队长以为已解散
-  - 修复建议：所有 `thenAccept(success -> ...)` 补齐 `else { SoundUtil.playError + database_error 消息 }`（参照 `src/main/java/com/balancedteam/command/TeamCommand.java:1036-1039` 停战请求的写法）。
+- [ ] **MC26.4-1 编译与运行基线**
+  - 现状：`pom.xml` 仍以 `spigot-api 1.20.4-R0.1-SNAPSHOT` 编译并输出 Java 11 字节码；Paper 26.4 要求 Java 25，Spigot 26.4/26.4.1 已发布。
+  - 任务：在 JDK 25 下将编译依赖升级到 26.4 API，评估继续使用 `--release 11` 输出以兼容 1.16+；核对 `plugin.yml` 的 `api-version: '1.16'` 与 `folia-supported` 设置。
 
-- [x] **P1-3 接受邀请时"先消耗邀请、后检查满员"，导致邀请被白白吞掉**
-  - 现象：`src/main/java/com/balancedteam/command/TeamCommand.java:392-404` 中 `consumeInvite()` 成功后才发现队伍已满并报错，邀请已被删除，玩家需重新求邀请；`src/main/java/com/balancedteam/gui/NotificationGui.java:168-183` 有同样的顺序问题。
-  - 修复建议：把 `maxMembers` 检查移到 `consumeInvite` 之前（两处 GUI/命令路径顺序应一致）。
+- [ ] **MC26.4-2 API 破坏性变更审计**
+  - 重点检查 Paper 26.4 移除的 `Server.Spigot` 配置访问、命令事件泛型调整、`SoundGroup` 返回值可空、`TypedKey` 不再继承 `Key`、移除 `Block#getSoundGroup` 等变更；当前代码未见直接调用，但仍需用 26.4 API 全量编译并在 Paper / Spigot / Purpur / Folia 26.4 启动验证。
 
-- [x] **P1-4 `/teamlang <错误代码>` 永不报"语言不存在"，静默切换到默认语言**
-  - 现象：`src/main/java/com/balancedteam/command/TeamLangCommand.java:153-160` 的 `resolveLanguageCode()` 在完全匹配失败时会回退到默认语言（`src/main/java/com/balancedteam/manager/ClientLanguageManager.java:241-265`），因此随后的 `exists` 检查恒为 true，`lang_not_found` 成为死代码。玩家输入 `/teamlang fr_FR` 会收到"已成功切换为 English"。
-  - 修复建议：`setLanguage` 中先做严格匹配（`languageConfigs.containsKey(normalizeCode(rawCode))` + 前缀匹配白名单），失败直接返回 `lang_not_found`。
+- [ ] **MC26.4-3 战斗保护适配 26.4 新增内容**
+  - 将 26.4 新增的 `Freezing` 效果加入 `DamageListener` 的有害效果识别，避免相关喷溅/滞留药水绕过友伤、同盟与战后保护。
+  - 验证新增 `Ice Ball`、`Frostbite` 等伤害来源的攻击者归属与拦截，确认 `DamageSource#getCausingEntity()` 反射链和旧版回退仍然有效。
 
-- [x] **P1-5 拒绝不存在的邀请也提示"已拒绝"**
-  - 现象：`src/main/java/com/balancedteam/command/TeamCommand.java:426-440`，`/team reject <不存在的队>` 时 `team == null` 仍发送 `team_invite_rejected`。
-  - 修复建议：应提示 `team_invite_no_pending`。
+- [ ] **MC26.4-4 文档与兼容性声明**
+  - 更新 `README.md`、`wiki/Home.md`、`wiki/Installation-and-Configuration.md` 及 `ModrinthAutoUpdater` 的兼容性声明：将现有 `1.16 - 26.3` 描述提升为 `1.16 - 26.4`，在 Java 徽章与环境要求中补充 Java 25，并说明 26.4 服务端需要 Java 25、旧版服务端继续使用 Java 11/17/21。
 
-- [x] **P1-6 聊天手动输入模式的"点击填入命令"硬编码为邀请命令**
-  - 现象：`src/main/java/com/balancedteam/manager/ChatInputManager.java:70-74` 的 suggest 组件固定 `ClickEvent(SUGGEST_COMMAND, "/team invite ")`，提示文案固定读取 `gui.player_select.chat_prompt_suggest`。但 `src/main/java/com/balancedteam/gui/TeamSelectGui.java:257`（结盟/宣战输入团队名）复用同一 `requestInput`，点击自动填入的却是 `/team invite <玩家名>`。
-  - 修复建议：`requestInput` 增加 `suggestCommand` / `suggestTextKey` 参数，由各调用方传入（`/team ally add `、`/team enemy add `）。
+- [ ] **MC26.4-5 回归验证**
+  - 在 1.16.x（Java 11）与 26.4/26.4.1（Java 25）环境分别启动，执行创建/邀请/友伤/结盟/宣战/停战/解散，检查 GUI、聊天输入、PlaceholderAPI、自动更新器与 MySQL/SQLite 读写均无报错。
 
 ---
 
@@ -64,7 +36,7 @@
   - 建议：防抖降为 80-100ms，或仅对写操作（邀请/宣战/确认）防抖，翻页/返回等纯导航不设防抖。
 
 - [ ] **P2-8 一次性确认按钮在失败后失效**
-  - 位置：`src/main/java/com/balancedteam/gui/GuiHolder.java:45-50` + `src/main/java/com/balancedteam/gui/ConfirmGui.java:291`；`setOneTimeClickHandler` 先注销再执行，若异步失败（见 P1-2），玩家留在确认界面但确认按钮已死，只能取消重进。
+  - 位置：`src/main/java/com/balancedteam/gui/GuiHolder.java:45-50` + `src/main/java/com/balancedteam/gui/ConfirmGui.java:291`；`setOneTimeClickHandler` 先注销再执行，若异步失败（如数据库异常），玩家留在确认界面但确认按钮已死，只能取消重进。
   - 建议：失败分支中重新注册 handler 或 `holder.refresh(player)`。
 
 - [ ] **P2-9 聊天输入会话可能"劫持"玩家聊天 30 秒**
@@ -156,12 +128,7 @@
 
 | 优先级 | 事项 | 工作量 |
 |--------|------|--------|
-| P1-1 | 清理语言文件时间单位重复（约 15 键 × 3 文件）+ 统一 `bcProtMap` 裸秒数 | 小 |
-| P1-2 | 补齐 7 处异步失败静默分支的 `else` 反馈 | 小 |
-| P1-3 | 接受邀请的满员检查前置（2 处） | 极小 |
-| P1-4 | `/teamlang` 严格匹配修复死代码分支 | 小 |
-| P1-5 | 拒绝不存在邀请的提示修正 | 极小 |
-| P1-6 | ChatInputManager suggest 命令参数化 | 小 |
+| MC26.4 | 兼容最新 Minecraft 26.4（编译基线、API 审计、战斗保护、文档与回归） | 中 |
 | P2 | 防抖策略、一次性按钮失败恢复、输入会话劫持防护、受害者提示、可点击消息等 | 中 |
 | P3 | 默认 sqlite、音效配置化、广播开关、布局统一等 | 按需 |
 | README | 清理 README 功能列表中的实现细节（5 处，见"README 文档问题"） | 极小 |
