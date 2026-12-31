@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.8] - 2026-12-31
+
+### Fixed
+
+- **Minecraft 26.4 compatibility**: The plugin now loads and runs on Minecraft 26.4/26.4.1 servers with Java 25, while keeping the Java 11 build and legacy runtime fallbacks for Minecraft 1.16+.
+- **Freezing combat protection**: Splash and lingering Freezing effects are now treated as harmful, so they can no longer bypass teammate, ally, or post-war damage protection. Ice Balls thrown by players are attributed to the thrower, while wild Frostbite damage is not misattributed to players.
+
+### Changed
+
+- **Java requirements for 26.4**: Minecraft 26.4/26.4.1 servers require Java 25; older servers continue to use Java 11, 17, or 21.
+
+---
+
 ## [1.2.7] - 2026-12-26
 
 ### Fixed

@@ -3,6 +3,19 @@
 所有版本的重要变更均记录于此。  
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。  
 
+## [1.2.8] - 2026-12-31
+
+### 修复 / Fixed
+
+- **兼容 Minecraft 26.4**：插件现可在 Java 25 的 Minecraft 26.4/26.4.1 服务端加载运行，同时保留 Java 11 构建与旧版运行时回退，继续支持 Minecraft 1.16+。
+- **Freezing 战斗保护**：喷溅/滞留的 Freezing 效果现按有害效果处理，不再绕过队友、盟友或战后伤害保护；玩家投掷的 Ice Ball 会正确归属投掷者，野生 Frostbite 的伤害不会被误归给玩家。
+
+### 变更 / Changed
+
+- **26.4 服务端的 Java 要求**：Minecraft 26.4/26.4.1 服务端需要 Java 25；旧版服务端继续使用 Java 11、17 或 21。
+
+---
+
 ## [1.2.7] - 2026-12-26
 
 ### 修复 / Fixed
