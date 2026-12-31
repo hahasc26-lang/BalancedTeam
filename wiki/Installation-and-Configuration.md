@@ -8,10 +8,12 @@ This guide walks you through installing, configuring, and optimizing **BalancedT
 
 | Requirement | Minimum / Recommended |
 | :--- | :--- |
-| **Java Version** | **Java 11**, **Java 17**, or **Java 21** |
-| **Server Platform** | Folia, Paper, Purpur, Spigot, Bukkit (1.16+ / 1.16 - 26.3) |
+| **Java Version** | **Java 11**, **Java 17**, **Java 21**, or **Java 25** |
+| **Server Platform** | Folia, Paper, Purpur, Spigot, Bukkit (1.16 - 26.4) |
 | **Database** | Built-in SQLite (Zero-config) or MySQL 5.7+ / 8.0+ / MariaDB 10.3+ |
 | **Optional Dependencies** | [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) (v2.12.0+) |
+
+> **Java note:** Minecraft 26.4/26.4.1 servers require Java 25. Older servers continue to use Java 11, 17, or 21; the plugin keeps Java 11 bytecode for compatibility with those server versions.
 
 ---
 

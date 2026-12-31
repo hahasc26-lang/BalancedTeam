@@ -33,7 +33,7 @@ import java.util.logging.Level;
  * 兼容设计目标：
  * <ul>
  * <li>JDK: 纯原生兼容 Java 8 至最新 Java 版本（无任何 Java 9+ API 依赖，杜绝 readAllBytes）</li>
- * <li>服务端: 完整兼容 Minecraft 1.12.x 至 26.3+ (Spigot / Paper / Purpur / Folia)</li>
+ * <li>服务端: 完整兼容 Minecraft 1.12.x 至 26.4+ (Spigot / Paper / Purpur / Folia)</li>
  * <li>三方库: 采用反射与降级机制适配旧版 1.12.x Gson 与现代 Gson 2.8.6+</li>
  * <li>编译警告清零: 消除 getDescription() 废弃警告，多语言无缝接入 ConfigManager 消息体系</li>
  * <li>线程安全: 原生 ScheduledExecutorService 独立调度，杜绝外部未定义调度器依赖与 Folia Region 冲突</li>
@@ -480,7 +480,7 @@ public final class ModrinthAutoUpdater {
     }
 
     // =========================================================================
-    // 跨版本隔离兼容与辅助方法 (1.12.x ~ 26.3+)
+    // 跨版本隔离兼容与辅助方法 (1.12.x ~ 26.4+)
     // =========================================================================
 
     private HttpURLConnection openConnection(String urlStr, boolean jsonAccept) throws IOException {

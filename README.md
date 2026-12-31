@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Minecraft-1.16%2B-brightgreen?style=flat-square&logo=minecraft" alt="Minecraft Version">
-  <img src="https://img.shields.io/badge/Java-11%20%7C%2017%20%7C%2021-orange?style=flat-square&logo=openjdk" alt="Java 11+">
+  <img src="https://img.shields.io/badge/Java-11%20%7C%2017%20%7C%2021%20%7C%2025-orange?style=flat-square&logo=openjdk" alt="Java 11 | 17 | 21 | 25">
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="License">
   <img src="https://img.shields.io/badge/Platform-Folia%20%7C%20Purpur%20%7C%20Paper%20%7C%20Spigot-purple?style=flat-square" alt="Platform">
 </p>
@@ -47,6 +47,8 @@
 2. Drop it into your server's `plugins/` folder and restart
 3. Edit `plugins/BalancedTeam/config.yml` (defaults to SQLite — no extra setup needed)
 4. Restart or `/reload confirm` to apply
+
+**Requirements:** Minecraft 1.16 - 26.4 on Bukkit, Spigot, Paper, Purpur, or Folia. Minecraft 26.4/26.4.1 servers require Java 25; older servers continue to use Java 11, 17, or 21.
 
 **Build from source:**
 ```bash
@@ -256,6 +258,8 @@ If you find this project helpful, consider buying me a coffee!
 2. 放入服务器 `plugins/` 目录并重启
 3. 编辑 `plugins/BalancedTeam/config.yml`（默认使用 SQLite，无需额外配置）
 4. 重启或 `/reload confirm` 生效
+
+**环境要求：** Minecraft 1.16 - 26.4，支持 Bukkit、Spigot、Paper、Purpur、Folia。Minecraft 26.4/26.4.1 服务端需要 Java 25；旧版服务端继续使用 Java 11、17 或 21。
 
 **自行构建：**
 ```bash

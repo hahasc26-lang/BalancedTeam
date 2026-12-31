@@ -329,7 +329,7 @@ public class DamageListener implements Listener {
      */
     private static boolean isHarmfulPotionType(Object potionType) {
         if (potionType == null) return false;
-        // 1. 尝试 1.20.5+ / 26.3 的 getPotionEffects()
+        // 1. 尝试 1.20.5+ / 26.4 的 getPotionEffects()
         try {
             java.lang.reflect.Method m = potionType.getClass().getMethod("getPotionEffects");
             Object effects = m.invoke(potionType);
@@ -361,7 +361,8 @@ public class DamageListener implements Listener {
                 String name = ((Enum<?>) potionType).name().toUpperCase(java.util.Locale.ROOT);
                 if (name.contains("HARM") || name.contains("POISON") || name.contains("WEAKNESS")
                         || name.contains("SLOW") || name.contains("OOZING") || name.contains("INFESTED")
-                        || name.contains("WEAVING") || name.contains("WIND_CHARGED")) {
+                        || name.contains("WEAVING") || name.contains("WIND_CHARGED")
+                        || name.contains("FREEZING")) {
                     return true;
                 }
             }
@@ -377,12 +378,13 @@ public class DamageListener implements Listener {
             "BAD_OMEN", "SLOW_DIGGING",
             // 原版负面效果 (NamespacedKey / 规范名)
             "INSTANT_DAMAGE", "HARMING", "SLOWNESS", "MINING_FATIGUE", "NAUSEA",
-            // 1.21+ / 26.x 新增药水与预兆效果
-            "OOZING", "INFESTED", "WEAVING", "WIND_CHARGED", "RAID_OMEN", "TRIAL_OMEN"
+            // 1.21+ / 26.x 新增药水、预兆与冻结效果
+            "OOZING", "INFESTED", "WEAVING", "WIND_CHARGED", "RAID_OMEN", "TRIAL_OMEN",
+            "FREEZING"
     ));
 
     /**
-     * 判断药水效果是否为有害减益效果 (全面兼容 1.20.x 至 26.3 新增命名空间与药水类型)
+     * 判断药水效果是否为有害减益效果 (全面兼容 1.20.x 至 26.4 新增命名空间与药水类型)
      */
     public static boolean isHarmfulEffect(PotionEffectType type) {
         if (type == null) return false;
@@ -405,7 +407,7 @@ public class DamageListener implements Listener {
     }
 
     /**
-     * 解析实际攻击者玩家 UUID（支持近战、弹射物、药水、滞留云、末影水晶、TNT、TNT矿车、引雷闪电、驯服宠物及 26.3 DamageSource）
+     * 解析实际攻击者玩家 UUID（支持近战、弹射物、药水、滞留云、末影水晶、TNT、TNT矿车、引雷闪电、驯服宠物及 26.4 DamageSource）
      */
     public UUID getAttackerUuid(Entity damager, EntityDamageByEntityEvent event) {
         UUID attackerUuid = getAttackerUuid(damager);
@@ -413,7 +415,7 @@ public class DamageListener implements Listener {
             return attackerUuid;
         }
 
-        // 适配 1.20.4+ / 1.21+ / 26.3 统一 DamageSource API (反射安全调用)
+        // 适配 1.20.4+ / 1.21+ / 26.4 统一 DamageSource API (反射安全调用)
         if (event != null) {
             try {
                 java.lang.reflect.Method m = event.getClass().getMethod("getDamageSource");

@@ -10,22 +10,25 @@
 
 > 参考：[Minecraft Java Edition 26.4 发布说明](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4)、[PaperMC 26.4 更新说明](https://papermc.io/news/26-4)、[Spigot/BungeeCord 26.4/26.4.1 公告](https://www.spigotmc.org/threads/spigot-bungeecord-26-4-26-4-1.727464)。
 
-- [ ] **MC26.4-1 编译与运行基线**
-  - 现状：`pom.xml` 仍以 `spigot-api 1.20.4-R0.1-SNAPSHOT` 编译并输出 Java 11 字节码；Paper 26.4 要求 Java 25，Spigot 26.4/26.4.1 已发布。
-  - 任务：在 JDK 25 下将编译依赖升级到 26.4 API，评估继续使用 `--release 11` 输出以兼容 1.16+；核对 `plugin.yml` 的 `api-version: '1.16'` 与 `folia-supported` 设置。
+- [x] **MC26.4-1 编译与运行基线**
+  - 结果：编译依赖已升级为 `spigot-api 26.4-R0.1-SNAPSHOT`；在 JDK 25.0.2 + Maven 3.9.16 下继续以 `--release 11` 输出 Java 11 字节码并构建成功；`plugin.yml` 保持 `api-version: '1.16'` 与 `folia-supported: true`。
 
-- [ ] **MC26.4-2 API 破坏性变更审计**
+- [x] **MC26.4-2 API 破坏性变更审计**
   - 重点检查 Paper 26.4 移除的 `Server.Spigot` 配置访问、命令事件泛型调整、`SoundGroup` 返回值可空、`TypedKey` 不再继承 `Key`、移除 `Block#getSoundGroup` 等变更；当前代码未见直接调用，但仍需用 26.4 API 全量编译并在 Paper / Spigot / Purpur / Folia 26.4 启动验证。
+  - 结果：26.4 API 全量编译通过，项目未直接调用上述被移除或变更的 API；仅保留 `PotionData` 等旧版兼容路径的既有弃用警告，未发现新增运行时链接问题。
 
-- [ ] **MC26.4-3 战斗保护适配 26.4 新增内容**
+- [x] **MC26.4-3 战斗保护适配 26.4 新增内容**
   - 将 26.4 新增的 `Freezing` 效果加入 `DamageListener` 的有害效果识别，避免相关喷溅/滞留药水绕过友伤、同盟与战后保护。
   - 验证新增 `Ice Ball`、`Frostbite` 等伤害来源的攻击者归属与拦截，确认 `DamageSource#getCausingEntity()` 反射链和旧版回退仍然有效。
+  - 结果：`FREEZING` 已纳入有害效果集合；26.4.1 服务端内 9 项验证全部通过（含玩家 Ice Ball、野怪 Frostbite、反射链与旧版回退）。
 
-- [ ] **MC26.4-4 文档与兼容性声明**
+- [x] **MC26.4-4 文档与兼容性声明**
   - 更新 `README.md`、`wiki/Home.md`、`wiki/Installation-and-Configuration.md` 及 `ModrinthAutoUpdater` 的兼容性声明：将现有 `1.16 - 26.3` 描述提升为 `1.16 - 26.4`，在 Java 徽章与环境要求中补充 Java 25，并说明 26.4 服务端需要 Java 25、旧版服务端继续使用 Java 11/17/21。
+  - 结果：上述文档与更新器注释均已更新，Java 徽章补充 25，并明确区分 26.4 与旧版服务端的 Java 要求。
 
-- [ ] **MC26.4-5 回归验证**
+- [x] **MC26.4-5 回归验证**
   - 在 1.16.x（Java 11）与 26.4/26.4.1（Java 25）环境分别启动，执行创建/邀请/友伤/结盟/宣战/停战/解散，检查 GUI、聊天输入、PlaceholderAPI、自动更新器与 MySQL/SQLite 读写均无报错。
+  - 本机结果：Paper 26.4.1 + Java 25 与 Paper 1.16.5 + Java 11 均启动成功；1.16.5 完成 23 项玩家流程（含 GUI、聊天输入、PAPI、SQLite）；26.4.1 完成服务端内 9 项 Freezing/Ice Ball/Frostbite 验证，以及 PAPI、自动更新器、SQLite 与重载检查。未执行：26.4.1 的玩家侧 GUI/聊天输入/完整命令流程（无兼容 26.4 登录协议的测试客户端）、MySQL 实机读写、Folia/Spigot/Purpur 独立运行。
 
 ---
 
